@@ -5,9 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MD. Sakhawat Hossain - CV</title>
 <link rel="stylesheet" href="Asset/Style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+<script src="https://unpkg.com/file-saver/dist/FileSaver.min.js"></script>
 </head>
 <body>
-<div class="cv-container">
+
+<div class="toolbar">
+    <button onclick="downloadPDF()">📄 PDF</button>
+    <button onclick="downloadWord()">📝 Word</button>
+    <button onclick="saveCV()">💾 Save</button>
+    <button onclick="resetCV()">♻ Reset</button>
+</div>
+
+<div class="cv-container" id="cv" contenteditable="true">
 
    <div class="header">
     <div class="header-content">
@@ -22,8 +33,10 @@
         </div>
 
         <div class="photo">
-            <img src="Asset/Sakhawat_Hossain.jpeg" alt="Profile Photo">
+            <input type="file" id="photoInput" accept="image/*" hidden>
+            <img id="profilePhoto" src="Asset/Sakhawat_Hossain.jpeg" onclick="uploadPhoto()">
         </div>
+
     </div>
 </div>
 
@@ -104,6 +117,125 @@
     </div>
 
 </div>
+
+
+
+<script>
+function uploadPhoto(){
+    document.getElementById("photoInput").click();
+}
+
+document.getElementById("photoInput").addEventListener("change", function(e){
+    const file = e.target.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = () => {
+            document.getElementById("profilePhoto").src = reader.result;
+            localStorage.setItem("cvPhoto", reader.result);
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+function saveCV(){
+    localStorage.setItem("cvData", document.getElementById("cv").innerHTML);
+    alert("CV saved successfully!");
+}
+
+function resetCV(){
+    localStorage.clear();
+    location.reload();
+}
+
+function loadCV(){
+    if(localStorage.getItem("cvData")){
+        document.getElementById("cv").innerHTML = localStorage.getItem("cvData");
+    }
+    if(localStorage.getItem("cvPhoto")){
+        document.getElementById("profilePhoto").src = localStorage.getItem("cvPhoto");
+    }
+}
+
+// function downloadPDF(){
+//     html2pdf().from(document.getElementById("cv"))
+//     .set({ filename:'Sakhawat_CV.pdf', scale:2 })
+//     .save();
+// }
+
+function downloadPDF(){
+  const opt = {
+    margin: 0,
+    filename: 'Sakhawat_CV.pdf',
+    image: { type: 'jpeg', quality: 1 },
+    html2canvas: { scale: 3, useCORS: true },
+    jsPDF: { format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(document.getElementById("cv")).save();
+}
+
+// function downloadWord(){
+//     const blob = htmlDocx.asBlob(document.getElementById("cv").innerHTML);
+//     saveAs(blob, "Sakhawat_CV.docx");
+// }
+
+function downloadWord() {
+
+ const cv = document.getElementById("cv");
+
+ let styles = "";
+ for (const sheet of document.styleSheets) {
+   try {
+     for (const rule of sheet.cssRules) {
+       styles += rule.cssText;
+     }
+   } catch (e) {}
+ }
+
+ const html = `
+ <html>
+ <head>
+ <meta charset="utf-8">
+ <style>${styles}</style>
+ </head>
+ <body>${cv.outerHTML}</body>
+ </html>
+ `;
+
+ const blob = htmlDocx.asBlob(html);
+ saveAs(blob, "Sakhawat_CV.docx");
+}
+
+
+function convertImageToBase64(img) {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    const dataURL = canvas.toDataURL("image/jpeg");
+    img.src = dataURL;
+
+    localStorage.setItem("cvPhoto", dataURL);
+}
+
+window.onload = function(){
+    const img = document.getElementById("profilePhoto");
+
+    if(localStorage.getItem("cvPhoto")){
+        img.src = localStorage.getItem("cvPhoto");
+    } else {
+        img.onload = () => convertImageToBase64(img);
+    }
+
+    if(localStorage.getItem("cvData")){
+        document.getElementById("cv").innerHTML = localStorage.getItem("cvData");
+    }
+}
+
+</script>
 
 </body>
 </html>
