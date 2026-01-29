@@ -1,0 +1,311 @@
+/* ==========================================================================
+   CV Template Stylesheet - Optimized
+   ========================================================================== */
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+p {
+    line-height: 1.6;
+    color: #333;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Container & Layout
+   ========================================================================== */
+
+.cv-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+
+.header {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #fff;
+    padding: 40px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.header h3 {
+    margin: 8px 0;
+    font-weight: 400;
+}
+
+.contact {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+/* ==========================================================================
+   Photo Section with Upload Text
+   ========================================================================== */
+
+.photo {
+    width: 130px;
+    height: 160px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.photo-frame {
+    width: 130px;
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.photo img {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 4px solid rgba(255, 255, 255, 0.7);
+    display: block;
+    aspect-ratio: 3 / 4;
+    background: #fff;
+}
+
+/* Upload Text Overlay */
+.upload-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 8px 8px;
+    pointer-events: none;
+}
+
+.photo-frame:hover .upload-text {
+    opacity: 1;
+}
+
+/* Force render size for export */
+#profilePhoto {
+    max-width: 130px !important;
+    max-height: 160px !important;
+}
+
+/* ==========================================================================
+   Content Sections
+   ========================================================================== */
+
+.section {
+    padding: 30px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.section h2 {
+    color: #1e40af;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+
+/* ==========================================================================
+   Skills Section
+   ========================================================================== */
+
+.skills-container {
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+
+.add-skill-btn {
+    background: #e0e7ff;
+    color: #1e40af;
+    border: 2px dashed #1e40af;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.add-skill-btn:hover {
+    background: #1e40af;
+    color: white;
+    border-color: #1e40af;
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #1e40af;
+    padding: 6px 12px;
+    margin: 5px 5px 5px 0;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.badge:hover {
+    background: #c7d2fe;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+}
+
+/* ==========================================================================
+   Toolbar Buttons
+   ========================================================================== */
+
+.toolbar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.toolbar button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin: 4px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.toolbar button:hover {
+    background: #1e40af;
+}
+
+/* ==========================================================================
+   PDF Export Styles
+   ========================================================================== */
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    .toolbar {
+        display: none !important;
+    }
+    
+    .upload-text {
+        display: none !important;
+    }
+    
+    .add-skill-btn {
+        display: none !important;
+    }
+    
+    .cv-container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Media Queries - Mobile Responsive
+   ========================================================================== */
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .photo img {
+        width: 120px;
+        height: 150px;
+    }
+    
+    .photo-frame {
+        width: 120px;
+        height: 150px;
+    }
+    
+    .photo {
+        width: 120px;
+        height: 150px;
+    }
+}
+
+
+.footer:focus{
+    outline:2px dashed #2563eb;
+}

@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MD. Sakhawat Hossain - CV</title>
-<link rel="stylesheet" href="Asset/Style.css">
+<link rel="stylesheet" href="Asset/css/Style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
 <script src="https://unpkg.com/file-saver/dist/FileSaver.min.js"></script>
+<script src="Asset/Script/script.js"></script>
 </head>
 <body>
 
@@ -36,7 +37,7 @@
         <div class="photo">
             <input type="file" id="photoInput" accept="image/*" hidden>
             <div class="photo-frame" onclick="uploadPhoto()">
-                <img id="profilePhoto" src="Asset/images.jpg" alt="Profile Photo">
+                <img id="profilePhoto" src="Asset//photo/images.jpg" alt="Profile Photo">
                 <div class="upload-text">Upload your Photo</div>
             </div>
         </div>
@@ -124,263 +125,12 @@
         <p>Bangla – Native | English – Conversational</p>
     </div>
 
-    <div class="footer">
-        © MD. Sakhawat Hossain – 2026
-    </div>
-
+<div class="footer" contenteditable="true">
+    © MD. Sakhawat Hossain – 2026
 </div>
 
 
-
-<script>
-function uploadPhoto(){
-    document.getElementById("photoInput").click();
-}
-
-document.getElementById("photoInput").addEventListener("change", function(e){
-    const file = e.target.files[0];
-    if(file){
-        const reader = new FileReader();
-        reader.onload = () => {
-            document.getElementById("profilePhoto").src = reader.result;
-            localStorage.setItem("cvPhoto", reader.result);
-        };
-        reader.readAsDataURL(file);
-    }
-});
-
-// Add new skill badge
-function addSkill(button, type) {
-    const skillName = prompt(`Enter new ${type} skill:`);
-    if (skillName && skillName.trim()) {
-        const skillsContainer = button.previousElementSibling;
-        const newBadge = document.createElement('span');
-        newBadge.className = 'badge';
-        newBadge.contentEditable = 'true';
-        newBadge.textContent = skillName.trim();
-        
-        // Make badge deletable on double click
-        newBadge.ondblclick = function() {
-            if (confirm('Delete this skill?')) {
-                this.remove();
-                saveCV();
-            }
-        };
-        
-        skillsContainer.appendChild(newBadge);
-        saveCV();
-    }
-}
-
-// Add new section
-function addNewSection() {
-    const sectionTitle = prompt("Enter section title (e.g., 'Awards', 'Publications'):");
-    if (sectionTitle && sectionTitle.trim()) {
-        const newSection = document.createElement('div');
-        newSection.className = 'section';
-        newSection.contentEditable = 'true';
-        newSection.innerHTML = `
-            <h2>${sectionTitle.trim()}</h2>
-            <p>Add your content here...</p>
-        `;
-        
-        // Insert before footer
-        const footer = document.querySelector('.footer');
-        footer.parentNode.insertBefore(newSection, footer);
-        saveCV();
-    }
-}
-
-function saveCV(){
-    localStorage.setItem("cvData", document.getElementById("cv").innerHTML);
-    alert("CV saved successfully!");
-}
-
-function resetCV(){
-    if (confirm('Are you sure you want to reset? This will clear all saved data.')) {
-        localStorage.clear();
-        location.reload();
-    }
-}
-
-function loadCV(){
-    if(localStorage.getItem("cvData")){
-        document.getElementById("cv").innerHTML = localStorage.getItem("cvData");
-        
-        // Reattach event listeners after loading
-        reattachEventListeners();
-    }
-    if(localStorage.getItem("cvPhoto")){
-        document.getElementById("profilePhoto").src = localStorage.getItem("cvPhoto");
-    }
-}
-
-function reattachEventListeners() {
-    // Reattach photo upload
-    const photoFrame = document.querySelector('.photo-frame');
-    if (photoFrame) {
-        photoFrame.onclick = uploadPhoto;
-    }
-    
-    // Reattach skill delete on double click
-    document.querySelectorAll('.badge').forEach(badge => {
-        badge.ondblclick = function() {
-            if (confirm('Delete this skill?')) {
-                this.remove();
-                saveCV();
-            }
-        };
-    });
-}
-
-function downloadPDF(){
-    // Clone the CV to modify for PDF
-    const cvClone = document.getElementById("cv").cloneNode(true);
-    
-    // Remove buttons from cloned version
-    cvClone.querySelectorAll('.add-skill-btn').forEach(btn => btn.remove());
-    cvClone.querySelectorAll('.upload-text').forEach(txt => txt.remove());
-    
-    // Create temporary container
-    const tempContainer = document.createElement('div');
-    tempContainer.style.position = 'absolute';
-    tempContainer.style.left = '-9999px';
-    tempContainer.appendChild(cvClone);
-    document.body.appendChild(tempContainer);
-    
-    const opt = {
-        margin: [10, 10, 10, 10],
-        filename: 'MD_Sakhawat_Hossain_CV.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { 
-            scale: 2,
-            useCORS: true,
-            letterRendering: true,
-            logging: false
-        },
-        jsPDF: { 
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait'
-        },
-        pagebreak: { 
-            mode: ['avoid-all', 'css', 'legacy'],
-            before: '.section',
-            after: '.footer'
-        }
-    };
-
-    html2pdf().set(opt).from(cvClone).save().then(() => {
-        // Remove temporary container
-        document.body.removeChild(tempContainer);
-    });
-}
-
-function downloadWord() {
-    const cv = document.getElementById("cv").cloneNode(true);
-    
-    // Remove buttons and upload text
-    cv.querySelectorAll('.add-skill-btn').forEach(btn => btn.remove());
-    cv.querySelectorAll('.upload-text').forEach(txt => txt.remove());
-    
-    // Fix image positioning for Word export
-    const photoFrame = cv.querySelector('.photo-frame');
-    const photoImg = cv.querySelector('#profilePhoto');
-    
-    if (photoFrame && photoImg) {
-        const parentPhoto = photoFrame.parentElement;
-        parentPhoto.innerHTML = '';
-        
-        const img = document.createElement('img');
-        img.src = photoImg.src;
-        img.style.cssText = `
-            width: 130px;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 4px solid rgba(255, 255, 255, 0.7);
-            display: block;
-            float: right;
-            margin-left: 20px;
-        `;
-        
-        parentPhoto.appendChild(img);
-    }
-    
-    // Get all styles
-    let styles = "";
-    for (const sheet of document.styleSheets) {
-        try {
-            for (const rule of sheet.cssRules) {
-                styles += rule.cssText;
-            }
-        } catch (e) {}
-    }
-    
-    // Additional inline styles for Word
-    const additionalStyles = `
-        .photo { float: right !important; margin-left: 20px !important; }
-        .header-content { display: block !important; }
-        .info { display: inline-block !important; width: 65% !important; }
-        img { max-width: 130px !important; max-height: 160px !important; }
-        .add-skill-btn { display: none !important; }
-        .upload-text { display: none !important; }
-    `;
-    
-    const html = `
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <style>${styles}${additionalStyles}</style>
-    </head>
-    <body>${cv.outerHTML}</body>
-    </html>
-    `;
-    
-    const blob = htmlDocx.asBlob(html);
-    saveAs(blob, "MD_Sakhawat_Hossain_CV.docx");
-}
-
-function convertImageToBase64(img) {
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
-
-    const dataURL = canvas.toDataURL("image/jpeg");
-    img.src = dataURL;
-
-    localStorage.setItem("cvPhoto", dataURL);
-}
-
-window.onload = function(){
-    const img = document.getElementById("profilePhoto");
-
-    if(localStorage.getItem("cvPhoto")){
-        img.src = localStorage.getItem("cvPhoto");
-    } else {
-        img.onload = () => convertImageToBase64(img);
-    }
-
-    if(localStorage.getItem("cvData")){
-        document.getElementById("cv").innerHTML = localStorage.getItem("cvData");
-        reattachEventListeners();
-    }
-    
-    // Make badges deletable on double click
-    document.querySelectorAll('.badge').forEach(badge => {
-        badge.ondblclick = function() {
-            if (confirm('Delete this skill?')) {
-                this.remove();
-                saveCV();
-            }
-        };
-    });
-}
-
-</script>
+</div>
 
 </body>
 </html>
