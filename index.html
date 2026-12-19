@@ -1,134 +1,312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="slate" data-page-bg="aurora">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD. Sakhawat Hossain - CV</title>
-<link rel="stylesheet" href="Asset/css/Style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
-<script src="https://unpkg.com/file-saver/dist/FileSaver.min.js"></script>
-<script src="Asset/Script/script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional CV of MD. Sakhawat Hossain, Warehouse &amp; Logistics Coordinator.">
+    <meta name="theme-color" content="#0a2034">
+    <title>MD. Sakhawat Hossain | Warehouse &amp; Logistics Coordinator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Asset/css/Style.css">
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script defer src="https://unpkg.com/html-docx-js@0.3.1/dist/html-docx.js"></script>
+    <script defer src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script defer src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script defer src="Asset/Script/script.js"></script>
 </head>
 <body>
 
-<div class="toolbar">
-    <button onclick="downloadPDF()">📄 PDF</button>
-    <button onclick="downloadWord()">📝 Word</button>
-    <button onclick="saveCV()">💾 Save</button>
-    <button onclick="resetCV()">♻ Reset</button>
-    <button onclick="addNewSection()">➕ Add Section</button>
-</div>
-
-<div class="cv-container" id="cv">
-
-   <div class="header">
-    <div class="header-content">
-        <div class="info">
-            <h1 contenteditable="true">MD. Sakhawat Hossain</h1>
-            <h3 contenteditable="true">Warehouse & Logistics Coordinator</h3>
-            <div class="contact" contenteditable="true">
-                📍 Pahartali, Chattogram <br>
-                📞 01516-707540 | 01882-670847 <br>
-                ✉️ sakhawat14hossain@gmail.com
-            </div>
+<div class="app-shell">
+    <header class="toolbar" aria-label="CV editor toolbar">
+        <div class="toolbar-brand">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span class="brand-copy">
+                <span class="brand-title">CV Studio</span>
+                <span class="brand-subtitle">Editable resume</span>
+            </span>
         </div>
 
-        <div class="photo">
-            <input type="file" id="photoInput" accept="image/*" hidden>
-            <div class="photo-frame" onclick="uploadPhoto()">
-                <img id="profilePhoto" src="Asset//photo/images.jpg" alt="Profile Photo">
-                <div class="upload-text">Upload your Photo</div>
-            </div>
+        <div class="toolbar-actions">
+            <button type="button" class="tool-btn tool-btn--primary" onclick="downloadPDF()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12"></path>
+                    <path d="m7 10 5 5 5-5"></path>
+                    <path d="M5 21h14"></path>
+                </svg>
+                PDF
+            </button>
+            <button type="button" class="tool-btn" onclick="downloadWord()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="M8 13h8M8 17h8"></path>
+                </svg>
+                Word
+            </button>
+            <button type="button" class="tool-btn" onclick="saveCV()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+                    <path d="M17 21v-8H7v8"></path>
+                    <path d="M7 3v5h8"></path>
+                </svg>
+                Save
+            </button>
+            <button type="button" class="tool-btn tool-btn--subtle" onclick="resetCV()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                </svg>
+                Reset
+            </button>
+            <button type="button" class="tool-btn tool-btn--add" onclick="addNewSection()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Add Section
+            </button>
+            <button type="button" class="tool-btn" onclick="openAppearance()" aria-haspopup="dialog" aria-controls="appearanceDialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"></path>
+                    <circle cx="7.5" cy="11" r="1"></circle>
+                    <circle cx="10" cy="7.2" r="1"></circle>
+                    <circle cx="14.5" cy="7.2" r="1"></circle>
+                    <circle cx="17" cy="11" r="1"></circle>
+                </svg>
+                Appearance
+            </button>
         </div>
+    </header>
 
-    </div>
-</div>
+    <main class="page">
+        <article class="cv-container" id="cv" aria-label="Curriculum vitae">
+            <header class="header">
+                <div class="header-content">
+                    <div class="info">
+                        <p class="eyebrow">Curriculum Vitae</p>
+                        <h1 contenteditable="true">MD. Sakhawat Hossain</h1>
+                        <h3 contenteditable="true">Warehouse &amp; Logistics Coordinator</h3>
 
-<div class="section" contenteditable="true">
-        <h2>Professional Summary</h2>
-        <p>
-            Detail-oriented and dependable Warehouse & Logistics Coordinator with over 2 years of experience in inventory control,
-            team supervision, and store operations within the garment manufacturing sector. Strong in workflow optimization,
-            stock auditing, and cross-department coordination to support production goals efficiently.
-        </p>
-    </div>
+                        <div class="contact" contenteditable="true">
+                            <span class="contact-item">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.5"></circle>
+                                </svg>
+                                <span>Pahartali, Chattogram</span>
+                            </span>
+                            <span class="contact-item">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.96.33 1.9.63 2.8a2 2 0 0 1-.45 2.11L8 9.87a16 16 0 0 0 6 6l1.24-1.24a2 2 0 0 1 2.11-.45c.9.3 1.84.51 2.8.63A2 2 0 0 1 22 16.92Z"></path>
+                                </svg>
+                                <span>01516-707540 &middot; 01882-670847</span>
+                            </span>
+                            <span class="contact-item">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <path d="m3 7 9 6 9-6"></path>
+                                </svg>
+                                <span>sakhawat14hossain@gmail.com</span>
+                            </span>
+                        </div>
+                    </div>
 
-    <div class="section" contenteditable="true">
-        <h2>Professional Experience</h2>
-        <strong>Store Supervisor – Azim Group, Chattogram (July 2023 – Present)</strong>
-        <ul>
-            <li>Managed daily receiving, stocking, and dispatch operations</li>
-            <li>Maintained accurate inventory records and performed audits</li>
-            <li>Coordinated with procurement and production teams</li>
-            <li>Supervised and trained store personnel</li>
-            <li>Ensured safety compliance and smooth workflow</li>
-        </ul>
-    </div>
-
-    <div class="section" contenteditable="true">
-        <h2>Education</h2>
-        <p><strong>LLB in Laws</strong> – Bangabandhu Law Temple | Second Class</p>
-        <p><strong>MBA in Accounting</strong> – Govt Commerce College (National University) | GPA 3.31 Out of GPA 4.00</p>
-        <p><strong>BBS in Business Studies</strong> – First Class</p>
-        <p><strong>HSC</strong> – GPA 3.10 Out of GPA 5.00</p>
-        <p><strong>SSC</strong> – GPA 3.75 Out of GPA 5.00</p>
-    </div>
-
-    <div class="section">
-        <div class="grid">
-            <div contenteditable="true">
-                <h2>Technical Skills</h2>
-                <div class="skills-container">
-                    <span class="badge">MS Excel</span>
-                    <span class="badge">MS Office</span>
-                    <span class="badge">Google Sheets</span>
-                    <span class="badge">Inventory Control</span>
-                    <span class="badge">Documentation</span>
+                    <div class="photo">
+                        <input type="file" id="photoInput" accept="image/*" hidden>
+                        <div class="photo-frame" onclick="uploadPhoto()" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault(); uploadPhoto();}" role="button" tabindex="0" aria-label="Upload profile photo">
+                            <img id="profilePhoto" src="Asset/photo/images.jpg" alt="MD. Sakhawat Hossain">
+                            <span class="upload-text">Change photo</span>
+                        </div>
+                    </div>
                 </div>
-                <button class="add-skill-btn" onclick="addSkill(this, 'technical')">+ Add Skill</button>
-            </div>
+            </header>
 
-            <div contenteditable="true">
-                <h2>Soft Skills</h2>
-                <div class="skills-container">
-                    <span class="badge">Problem Solving</span>
-                    <span class="badge">Teamwork</span>
-                    <span class="badge">Time Management</span>
-                    <span class="badge">Adaptability</span>
+            <div class="cv-body">
+                <aside class="sidebar" aria-label="Skills and credentials">
+                    <section class="section" contenteditable="true">
+                        <h2>Technical Skills</h2>
+                        <div class="skills-container">
+                            <span class="badge">MS Excel</span>
+                            <span class="badge">MS Office</span>
+                            <span class="badge">Google Sheets</span>
+                            <span class="badge">Inventory Control</span>
+                            <span class="badge">Documentation</span>
+                        </div>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addSkill(this, 'technical')">+ Add Skill</button>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Soft Skills</h2>
+                        <div class="skills-container">
+                            <span class="badge">Problem Solving</span>
+                            <span class="badge">Teamwork</span>
+                            <span class="badge">Time Management</span>
+                            <span class="badge">Adaptability</span>
+                        </div>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addSkill(this, 'soft')">+ Add Skill</button>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Certifications &amp; Training</h2>
+                        <ul class="sidebar-list">
+                            <li>Professional Customer Service &ndash; BACCO</li>
+                            <li>Verbal Communication in English &ndash; SEIP</li>
+                            <li>Computer Office Application &ndash; CCC Computer Institute (A+)</li>
+                        </ul>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addCertification(this)">+ Add Certification</button>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Languages</h2>
+                        <div class="language-list">
+                            <div class="language-item">
+                                <span>Bangla</span>
+                                <strong>Native</strong>
+                            </div>
+                            <div class="language-item">
+                                <span>English</span>
+                                <strong>Conversational</strong>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addLanguage()">+ Add Language</button>
+                    </section>
+                </aside>
+
+                <div class="main-column">
+                    <section class="section section--summary" contenteditable="true">
+                        <h2>Professional Summary</h2>
+                        <p>
+                            Detail-oriented and dependable Warehouse &amp; Logistics Coordinator with over 2 years of experience in inventory control,
+                            team supervision, and store operations within the garment manufacturing sector. Strong in workflow optimization,
+                            stock auditing, and cross-department coordination to support production goals efficiently.
+                        </p>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Professional Experience</h2>
+                        <div class="timeline-item">
+                            <div class="timeline-head">
+                                <strong>Store Supervisor</strong>
+                                <span class="timeline-date">July 2023 &ndash; Present</span>
+                            </div>
+                            <p class="timeline-org">Azim Group, Chattogram</p>
+                            <ul class="bullet-list">
+                                <li>Managed daily receiving, stocking, and dispatch operations</li>
+                                <li>Maintained accurate inventory records and performed audits</li>
+                                <li>Coordinated with procurement and production teams</li>
+                                <li>Supervised and trained store personnel</li>
+                                <li>Ensured safety compliance and smooth workflow</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addExperience(this)">+ Add Experience</button>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Education</h2>
+                        <div class="education-list">
+                            <div class="education-item">
+                                <strong>LLB in Laws</strong>
+                                <span>Bangabandhu Law Temple &middot; Second Class</span>
+                            </div>
+                            <div class="education-item">
+                                <strong>MBA in Accounting</strong>
+                                <span>Govt Commerce College (National University) &middot; GPA 3.31 out of 4.00</span>
+                            </div>
+                            <div class="education-item">
+                                <strong>BBS in Business Studies</strong>
+                                <span>First Class</span>
+                            </div>
+                            <div class="education-item">
+                                <strong>HSC</strong>
+                                <span>GPA 3.10 out of 5.00</span>
+                            </div>
+                            <div class="education-item">
+                                <strong>SSC</strong>
+                                <span>GPA 3.75 out of 5.00</span>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addEducation(this)">+ Add Education</button>
+                    </section>
+
+                    <section class="section" contenteditable="true">
+                        <h2>Projects &amp; Volunteering</h2>
+                        <ul class="bullet-list">
+                            <li>Enumerator &ndash; Rohingya Survey Project (Government)</li>
+                            <li>Enumerator &ndash; Agriculture Survey Project (Government)</li>
+                            <li>VDP/TDP Training &ndash; Bangladesh Ansar &amp; VDP</li>
+                        </ul>
+                        <button type="button" class="add-item-btn" contenteditable="false" onclick="addProject(this)">+ Add Project / Volunteering</button>
+                    </section>
+
+                    <footer class="footer" contenteditable="true">
+                        &copy; MD. Sakhawat Hossain &ndash; 2026
+                    </footer>
                 </div>
-                <button class="add-skill-btn" onclick="addSkill(this, 'soft')">+ Add Skill</button>
             </div>
-        </div>
-    </div>
+        </article>
 
-    <div class="section" contenteditable="true">
-        <h2>Certifications & Training</h2>
-        <ul>
-            <li>Professional Customer Service – BACCO</li>
-            <li>Verbal Communication in English – SEIP</li>
-            <li>Computer Office Application – CCC Computer Institute (A+)</li>
-        </ul>
-    </div>
-
-    <div class="section" contenteditable="true">
-        <h2>Projects & Volunteering</h2>
-        <ul>
-            <li>Enumerator – Rohingya Survey Project (Government)</li>
-            <li>Enumerator – Agriculture Survey Project (Government)</li>
-            <li>VDP/TDP Training – Bangladesh Ansar & VDP</li>
-        </ul>
-    </div>
-
-    <div class="section" contenteditable="true">
-        <h2>Languages</h2>
-        <p>Bangla – Native | English – Conversational</p>
-    </div>
-
-    <div class="footer" contenteditable="true">
-            © MD. Sakhawat Hossain – 2026
-    </div>
-
+        <p class="page-note">Click any text to edit it &middot; Use the toolbar to save or export your CV.</p>
+    </main>
 </div>
+
+<dialog class="appearance-dialog" id="appearanceDialog" aria-labelledby="appearanceTitle">
+    <div class="appearance-head">
+        <div>
+            <p class="appearance-eyebrow">Customize</p>
+            <h2 id="appearanceTitle">Appearance</h2>
+            <p class="appearance-subtitle">Choose a CV theme, canvas background, and accent colour.</p>
+        </div>
+        <button type="button" class="appearance-close" onclick="closeAppearance()" aria-label="Close appearance settings">&times;</button>
+    </div>
+
+    <div class="appearance-body">
+        <section class="appearance-section">
+            <div class="appearance-section-head">
+                <h3>Theme</h3>
+                <span>Applied to preview and exports</span>
+            </div>
+            <div class="theme-grid" id="themeGrid" role="group" aria-label="CV theme"></div>
+        </section>
+
+        <section class="appearance-section">
+            <div class="appearance-section-head">
+                <h3>Page background</h3>
+                <span>Canvas behind the CV</span>
+            </div>
+            <div class="background-grid" id="backgroundGrid" role="group" aria-label="Page background"></div>
+            <div class="appearance-color-row">
+                <label for="customBackground">Custom background</label>
+                <div class="appearance-color-control">
+                    <input type="color" id="customBackground" value="#e5edf5" oninput="setCustomBackground(this.value)">
+                    <span id="customBackgroundValue">#e5edf5</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="appearance-section">
+            <div class="appearance-section-head">
+                <h3>Accent colour</h3>
+                <span>Highlights, buttons, and details</span>
+            </div>
+            <div class="appearance-color-row">
+                <label for="customAccent">Custom accent</label>
+                <div class="appearance-color-control">
+                    <input type="color" id="customAccent" value="#0f766e" oninput="setCustomAccent(this.value)">
+                    <span id="customAccentValue">#0f766e</span>
+                </div>
+                <button type="button" class="appearance-link" id="resetAccentButton" onclick="resetCustomAccent()">Use theme colour</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="appearance-footer">
+        <button type="button" class="appearance-button appearance-button--ghost" onclick="resetAppearance()">Reset appearance</button>
+        <button type="button" class="appearance-button appearance-button--primary" onclick="closeAppearance()">Done</button>
+    </div>
+</dialog>
+
 </body>
 </html>
